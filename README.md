@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.1.4)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.5)
 
 [![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
 [![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.1.1.4-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Version](https://img.shields.io/badge/Version-v1.1.5-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -27,7 +27,18 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.1.1.4
+## 🛠️ Highlights in v1.1.5 — Zhilly Agent Mode (100% XiaoZhi Native)
+
+- **Agent Mode on Options 2 & 3 (Bruce + Zhilly / Flipper + Zhilly):**
+  - Control your Windows PC directly from your LilyGO T-Embed over **USB-C Serial** or **Bluetooth BLE (`Zhilly-Agent`)**.
+  - **Zero External API Keys:** Runs 100% through your native **XiaoZhi AI** voice & vision session via new `self.pc.*` MCP tools (`status`, `permission`, `desktop`, `screen`, `code`, `shell`, `stop`).
+  - **Zero-Install Windows Companion (`zhilly-agent/Start_Zhilly_Agent.bat`):** Bundled automatically inside Step 4 SD Card Packs and available as a 1-click download on the Web Flasher.
+  - **Visual Desktop Overlay:** Full-screen glowing blue edge aura, exact rounded solid-black animated cursor with fast click ripples, live **top-right animated Zhilly face HUD**, and `Ctrl+Alt+Q` global emergency stop.
+  - **Mandatory Trilingual Permission Gate:** Always asks permission aloud in **English**, **Arabic**, or **Turkish** (*"I need your permission to control your computer. Say yes to start, say no to cancel."*) before taking control.
+  - **Fast VS Code 500+ Line Scaffolding:** Open Visual Studio Code and generate a 500+ line futuristic 2027 animated AI web app in seconds.
+  - **Turkish UI Added:** The Web Flasher Settings now supports **English**, **العربية**, and **Türkçe**.
+
+## 🛠️ Highlights from v1.1.1.4
 
 - **Bruce SD Card Bootloop & Display Hardware Fixes:**
   - Resolved the GPIO `40` hardware conflict on LilyGO T-Embed CC1101 Plus (`TFT_RST` set to `-1` software reset so it no longer collides with speaker `WCLK` on GPIO `40`).
