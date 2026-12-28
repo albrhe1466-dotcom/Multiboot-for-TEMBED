@@ -1,6 +1,6 @@
 # ==============================================================================
-# BUILD ALL 3 ZHILLY AI v1.1.6 LANGUAGE BINARIES (EN / AR / TR)
-# Embeds gzipped ZhillyAgent.ps1 directly inside T-Embed flash!
+# BUILD ALL 3 ZHILLY AI v1.1.7 LANGUAGE BINARIES (EN / AR / TR)
+# ZERO PowerShell dropper, ZERO USB HID switch, UDP LAN auto-discovery (47779)
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 
@@ -8,15 +8,9 @@ $zhillyPython  = "C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe"
 $zhillyIdfPath = "C:\Espressif\frameworks\esp-idf-v5.5.5"
 $buildDir      = "C:\zhilly_build"
 $sdkconfigPath = Join-Path $buildDir "sdkconfig"
-$agentSrc      = "c:\Users\Abdullah\Desktop\qias\3 FRIMWARES\zhilly-agent\ZhillyAgent.ps1"
-$agentGzDst    = Join-Path $buildDir "main\assets\zhilly_agent.ps1.gz"
 $outBinDir     = "c:\Users\Abdullah\Desktop\qias\3 FRIMWARES\bin"
 $sdFwDir       = "c:\Users\Abdullah\Desktop\qias\3 FRIMWARES\SD_CARD\firmware"
 $maxOta2Bytes  = 3145728 # 0x300000
-
-Write-Host ">>> [0/3] Gzip-compressing built-in ZhillyAgent.ps1 into firmware assets..." -ForegroundColor Yellow
-& $zhillyPython -c "import gzip, os; src = r'$agentSrc'; dst = r'$agentGzDst'; os.makedirs(os.path.dirname(dst), exist_ok=True); raw = open(src,'rb').read(); gz = gzip.compress(raw, 9); open(dst,'wb').write(gz); print(f'  [OK] {len(raw)} -> {len(gz)} bytes')"
-if ($LASTEXITCODE -ne 0) { throw "Failed to gzip ZhillyAgent.ps1" }
 
 $env:PYTHONIOENCODING = "utf-8"
 $env:IDF_PATH = $zhillyIdfPath
@@ -64,7 +58,7 @@ $summary = @()
 
 foreach ($t in $targets) {
     Write-Host "`n==================================================================" -ForegroundColor Cyan
-    Write-Host " Building Zhilly AI v1.1.6 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
+    Write-Host " Building Zhilly AI v1.1.7 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
     Write-Host "==================================================================" -ForegroundColor Cyan
 
     $txt = [System.IO.File]::ReadAllText($sdkconfigPath)
@@ -104,6 +98,6 @@ Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $outBinDir "zhilly.b
 Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $sdFwDir "zhilly.bin") -Force
 
 Write-Host "`n==================================================================" -ForegroundColor Green
-Write-Host " ALL 3 ZHILLY AI v1.1.6 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
+Write-Host " ALL 3 ZHILLY AI v1.1.7 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
 $summary | ForEach-Object { Write-Host "  - $_" -ForegroundColor Green }
 Write-Host "==================================================================" -ForegroundColor Green

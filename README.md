@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.6)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.7)
 
 [![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
 [![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.1.6-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Version](https://img.shields.io/badge/Version-v1.1.7-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -27,16 +27,18 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.1.6 — Freeze Fix & Built-In Zhilly Agent Mode (100% XiaoZhi Native)
+## 🛠️ Highlights in v1.1.7 — Native `Zhilly.exe` (Zero PowerShell, Zero Defender Block, Zero USB Unplug)
 
-- **Critical Fix — T-Embed Unplug/Replug Freeze Eliminated:**
-  - Removed the early boot-time BLE initialization and USB-Serial driver conflict that caused freezes after unplugging/replugging on LilyGO T-Embed CC1101 Plus. Verified live on hardware!
-- **Built-In Agent Mode (Options 2 & 3 — Inside T-Embed & SD Card):**
-  - Everything lives **inside your T-Embed firmware** and `/zhilly/` on your SD card — **no separate PC download box and zero external API keys**.
-  - Runs 100% through your native **XiaoZhi AI** voice & vision session via `self.pc.*` MCP tools (`status`, `permission`, `desktop`, `screen`, `code`, `shell`, `stop`).
-  - Launches its built-in overlay automatically on Windows once you grant voice permission: **4 glowing blue corner auras**, **exact rounded solid-black animated cursor**, **top-right animated Zhilly face HUD**, **fast 500+ line VS Code app generation**, and `Ctrl+Alt+Q` global emergency stop.
-  - **Mandatory Trilingual Permission Gate:** Always asks permission aloud in **English**, **Arabic**, or **Turkish** before controlling your PC.
-  - **Turkish UI Added & T-Embed Focus:** Web Flasher Settings now supports **English**, **العربية**, and **Türkçe**, focused strictly on **LilyGO T-Embed CC1101 Plus**.
+- **Zero PowerShell & Zero Windows Defender Alerts:**
+  - Replaced the PowerShell dropper (`irm | iex`) with a clean, native compiled Windows WPF executable **`Zhilly.exe`** (bundled automatically inside `/zhilly/` in your Step 4 SD Card Pack — **no separate PC download box on the website, zero terminal windows, zero external API keys**).
+- **Zero USB Self-Unplugging:**
+  - Removed all `USBHIDKeyboard` PHY switching from the T-Embed firmware so the device never disconnects/re-enumerates when permission is granted.
+- **Instant Wi-Fi UDP Auto-Discovery (Port `47779`):**
+  - Open `Zhilly.exe` and it discovers your LilyGO T-Embed CC1101 Plus automatically over Wi-Fi in under 2 seconds — works both plugged into USB-C and wirelessly!
+- **Brief-Style Visuals & Direct Desktop Control (100% XiaoZhi Native):**
+  - Full-screen glowing blue edge & **4-corner aura**, **exact solid-black rounded pointer cursor** with click ripples & live floating step pill, **top-right animated Zhilly face HUD**, **Aura Preview** button, fast **500+ line VS Code** futuristic 2027 app generation with zero terminal popups, mandatory voice permission in **English, Arabic, or Turkish**, and `Ctrl+Alt+Q` global emergency stop.
+- **Includes All v1.1.6 & v1.1.1.4 Fixes:**
+  - T-Embed boot/unplug freeze fix, Bruce SD card bootloop/GPIO 40/SPI flicker fix, connected Arabic/Turkish fonts, and clean Flipper menu switching.
 
 ## 🛠️ Highlights from v1.1.1.4
 
