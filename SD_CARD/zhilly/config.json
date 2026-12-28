@@ -1,6 +1,6 @@
 {
   "device": "lilygo_t_embed_cc1101_plus",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "founders": {
     "zhilly_ai": "siberbaba (sacriphanius)",
     "bruce_firmware": "BruceDevices (T-Embed CC1101 Plus)"
@@ -22,9 +22,8 @@
     "replace_chinese_with_arabic_and_turkish": true,
     "voice_activation": true,
     "agent_mode": true,
-    "agent_transport": "wifi_udp_discovery_http",
-    "agent_app": "/zhilly/Zhilly.exe",
-    "udp_discovery_port": 47779,
+    "agent_transport": "standalone_usb_hid_keyboard_mouse",
+    "pc_software_required": false,
     "system_prompt": "You are Zhilly AI developed by siberbaba. You fluently speak English, Turkish, and Arabic. Never say you only understand Chinese. / Sen siberbaba tarafından geliştirilen Zhilly AI asistansın; Türkçe, Arapça ve İngilizce konuşursun. / أنت مساعد ذكي متعدد اللغات تتحدث الإنجليزية والتركية والعربية."
   },
   "timezone": {

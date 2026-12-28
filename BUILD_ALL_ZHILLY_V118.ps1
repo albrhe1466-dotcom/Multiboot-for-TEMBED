@@ -1,6 +1,7 @@
 # ==============================================================================
-# BUILD ALL 3 ZHILLY AI v1.1.7 LANGUAGE BINARIES (EN / AR / TR)
-# ZERO PowerShell dropper, ZERO USB HID switch, UDP LAN auto-discovery (47779)
+# BUILD ALL 3 ZHILLY AI v1.1.8 LANGUAGE BINARIES (EN / AR / TR)
+# 100% Standalone Hardware USB HID Keyboard + Smooth Absolute Mouse
+# ZERO PC software required to download, ZERO PowerShell, ZERO USB unplugging!
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 
@@ -58,7 +59,7 @@ $summary = @()
 
 foreach ($t in $targets) {
     Write-Host "`n==================================================================" -ForegroundColor Cyan
-    Write-Host " Building Zhilly AI v1.1.7 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
+    Write-Host " Building Zhilly AI v1.1.8 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
     Write-Host "==================================================================" -ForegroundColor Cyan
 
     $txt = [System.IO.File]::ReadAllText($sdkconfigPath)
@@ -98,6 +99,6 @@ Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $outBinDir "zhilly.b
 Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $sdFwDir "zhilly.bin") -Force
 
 Write-Host "`n==================================================================" -ForegroundColor Green
-Write-Host " ALL 3 ZHILLY AI v1.1.7 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
+Write-Host " ALL 3 ZHILLY AI v1.1.8 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
 $summary | ForEach-Object { Write-Host "  - $_" -ForegroundColor Green }
 Write-Host "==================================================================" -ForegroundColor Green

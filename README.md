@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.7)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.8)
 
 [![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
 [![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.1.7-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Version](https://img.shields.io/badge/Version-v1.1.8-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -27,17 +27,17 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.1.7 — Native `Zhilly.exe` (Zero PowerShell, Zero Defender Block, Zero USB Unplug)
+## 🛠️ Highlights in v1.1.8 — 100% Standalone T-Embed Hardware Agent (ZERO PC Software Required!)
 
-- **Zero PowerShell & Zero Windows Defender Alerts:**
-  - Replaced the PowerShell dropper (`irm | iex`) with a clean, native compiled Windows WPF executable **`Zhilly.exe`** (bundled automatically inside `/zhilly/` in your Step 4 SD Card Pack — **no separate PC download box on the website, zero terminal windows, zero external API keys**).
-- **Zero USB Self-Unplugging:**
-  - Removed all `USBHIDKeyboard` PHY switching from the T-Embed firmware so the device never disconnects/re-enumerates when permission is granted.
-- **Instant Wi-Fi UDP Auto-Discovery (Port `47779`):**
-  - Open `Zhilly.exe` and it discovers your LilyGO T-Embed CC1101 Plus automatically over Wi-Fi in under 2 seconds — works both plugged into USB-C and wirelessly!
-- **Brief-Style Visuals & Direct Desktop Control (100% XiaoZhi Native):**
-  - Full-screen glowing blue edge & **4-corner aura**, **exact solid-black rounded pointer cursor** with click ripples & live floating step pill, **top-right animated Zhilly face HUD**, **Aura Preview** button, fast **500+ line VS Code** futuristic 2027 app generation with zero terminal popups, mandatory voice permission in **English, Arabic, or Turkish**, and `Ctrl+Alt+Q` global emergency stop.
-- **Includes All v1.1.6 & v1.1.1.4 Fixes:**
+- **ZERO Downloads, ZERO Installation, ZERO PC Companion Apps:**
+  - Just flash your **LilyGO T-Embed CC1101 Plus** (Option 2: Bruce + Zhilly AI or Option 3: Flipper Zero + Zhilly AI) and plug it into USB-C! No `.exe`, no scripts, no `PowerShell`, no terminal windows, and no external API keys!
+- **Plug-and-Play Composite USB HID Keyboard + Smooth Absolute Mouse:**
+  - T-Embed itself enumerates natively as a standard USB Keyboard + Absolute Mouse (`0..32767` smooth cubic ease-out cursor glide, click, double-click, right-click, drag, scroll, fast typing, hotkeys, Start Menu app launching, and browser URL opening).
+  - Latched stably once permission is granted — **zero unplug/replug loops between commands** and **zero boot-time HID/BLE init**.
+- **Built-In 520+ Line 2027 AI App Generator & Zero-Download Browser HUD:**
+  - T-Embed generates complete **520+ line** futuristic 2027 animated AI HTML apps directly in hardware RAM, saves a pure `.html` file to Downloads via browser (zero Defender alerts), opens it in Visual Studio Code, and launches live preview!
+  - Optional zero-download live HUD served straight from `http://<T-EMBED-IP>:8765/` featuring the glowing blue edge & **4-corner aura**, **exact solid-black rounded pointer cursor** synced live to hardware HID coordinates, **top-right animated Zhilly face**, localized **EN/AR/TR Yes/No card**, and red **■ STOP** button.
+- **Includes All v1.1.6 & v1.1.1.4 Hardware Fixes:**
   - T-Embed boot/unplug freeze fix, Bruce SD card bootloop/GPIO 40/SPI flicker fix, connected Arabic/Turkish fonts, and clean Flipper menu switching.
 
 ## 🛠️ Highlights from v1.1.1.4
