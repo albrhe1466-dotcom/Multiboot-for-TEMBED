@@ -17,7 +17,9 @@
     "supported_languages": [
       "en-US",
       "tr-TR",
-      "ar-SA"
+      "ar-SA",
+      "fr-FR",
+      "es-ES"
     ],
     "replace_chinese_with_arabic_and_turkish": true,
     "voice_activation": true,

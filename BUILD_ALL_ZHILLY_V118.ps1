@@ -1,7 +1,6 @@
 # ==============================================================================
-# BUILD ALL 3 ZHILLY AI v1.1.8 LANGUAGE BINARIES (EN / AR / TR)
-# 100% Standalone Hardware USB HID Keyboard + Smooth Absolute Mouse
-# ZERO PC software required to download, ZERO PowerShell, ZERO USB unplugging!
+# BUILD ALL 5 ZHILLY AI v1.1.8 LANGUAGE BINARIES (EN / AR / TR / FR / ES)
+# 100% Standalone Hardware USB HID Keyboard+Mouse + Screen Share Vision
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 
@@ -45,12 +44,17 @@ function Set-SdkconfigFlag([string]$text, [string]$flag, [bool]$enabled) {
 }
 
 $targets = @(
-    @{ cfg = "CONFIG_LANGUAGE_EN_US"; out = "zhilly_en.bin"; label = "English (en-US)"; bidi = $false },
-    @{ cfg = "CONFIG_LANGUAGE_AR_SA"; out = "zhilly_ar.bin"; label = "Arabic (ar-SA)";  bidi = $true  },
-    @{ cfg = "CONFIG_LANGUAGE_TR_TR"; out = "zhilly_tr.bin"; label = "Turkish (tr-TR)"; bidi = $false }
+    @{ cfg = "CONFIG_LANGUAGE_EN_US"; out = "zhilly_en.bin"; label = "English (en-US)" },
+    @{ cfg = "CONFIG_LANGUAGE_AR_SA"; out = "zhilly_ar.bin"; label = "Arabic (ar-SA)"  },
+    @{ cfg = "CONFIG_LANGUAGE_TR_TR"; out = "zhilly_tr.bin"; label = "Turkish (tr-TR)" },
+    @{ cfg = "CONFIG_LANGUAGE_FR_FR"; out = "zhilly_fr.bin"; label = "French (fr-FR)"  },
+    @{ cfg = "CONFIG_LANGUAGE_ES_ES"; out = "zhilly_es.bin"; label = "Spanish (es-ES)" }
 )
 
-$allLangFlags = @("CONFIG_LANGUAGE_EN_US", "CONFIG_LANGUAGE_AR_SA", "CONFIG_LANGUAGE_TR_TR", "CONFIG_LANGUAGE_ZH_CN", "CONFIG_LANGUAGE_ZH_TW")
+$allLangFlags = @(
+    "CONFIG_LANGUAGE_EN_US", "CONFIG_LANGUAGE_AR_SA", "CONFIG_LANGUAGE_TR_TR",
+    "CONFIG_LANGUAGE_FR_FR", "CONFIG_LANGUAGE_ES_ES", "CONFIG_LANGUAGE_ZH_CN", "CONFIG_LANGUAGE_ZH_TW"
+)
 
 [System.IO.Directory]::CreateDirectory($outBinDir) | Out-Null
 [System.IO.Directory]::CreateDirectory($sdFwDir) | Out-Null
@@ -66,10 +70,10 @@ foreach ($t in $targets) {
     foreach ($lf in $allLangFlags) {
         $txt = Set-SdkconfigFlag $txt $lf ($lf -eq $t.cfg)
     }
-    if ($t.bidi) {
-        $txt = Set-SdkconfigFlag $txt "CONFIG_LV_USE_BIDI" $true
-        $txt = Set-SdkconfigFlag $txt "CONFIG_LV_USE_ARABIC_PERSIAN_CHARS" $true
-    }
+    # Keep these constant across all 5 builds so ESP-IDF avoids full rebuilds!
+    $txt = Set-SdkconfigFlag $txt "CONFIG_LV_USE_BIDI" $true
+    $txt = Set-SdkconfigFlag $txt "CONFIG_LV_USE_ARABIC_PERSIAN_CHARS" $true
+    $txt = Set-SdkconfigFlag $txt "CONFIG_ESP_HTTPS_SERVER_ENABLE" $true
     [System.IO.File]::WriteAllText($sdkconfigPath, $txt)
 
     Push-Location $buildDir
@@ -99,6 +103,6 @@ Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $outBinDir "zhilly.b
 Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $sdFwDir "zhilly.bin") -Force
 
 Write-Host "`n==================================================================" -ForegroundColor Green
-Write-Host " ALL 3 ZHILLY AI v1.1.8 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
+Write-Host " ALL 5 ZHILLY AI v1.1.8 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
 $summary | ForEach-Object { Write-Host "  - $_" -ForegroundColor Green }
 Write-Host "==================================================================" -ForegroundColor Green

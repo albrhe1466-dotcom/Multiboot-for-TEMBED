@@ -34,9 +34,12 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 - **Plug-and-Play Composite USB HID Keyboard + Smooth Absolute Mouse:**
   - T-Embed itself enumerates natively as a standard USB Keyboard + Absolute Mouse (`0..32767` smooth cubic ease-out cursor glide, click, double-click, right-click, drag, scroll, fast typing, hotkeys, Start Menu app launching, and browser URL opening).
   - Latched stably once permission is granted — **zero unplug/replug loops between commands** and **zero boot-time HID/BLE init**.
-- **Built-In 520+ Line 2027 AI App Generator & Zero-Download Browser HUD:**
-  - T-Embed generates complete **520+ line** futuristic 2027 animated AI HTML apps directly in hardware RAM, saves a pure `.html` file to Downloads via browser (zero Defender alerts), opens it in Visual Studio Code, and launches live preview!
-  - Optional zero-download live HUD served straight from `http://<T-EMBED-IP>:8765/` featuring the glowing blue edge & **4-corner aura**, **exact solid-black rounded pointer cursor** synced live to hardware HID coordinates, **top-right animated Zhilly face**, localized **EN/AR/TR Yes/No card**, and red **■ STOP** button.
+- **Zero-Download Screen Share Vision & Pinpoint Clicking (Computers Only):**
+  - Open `https://<T-EMBED-IP>:8443/` and click **Share Screen** so Zhilly sees your computer screen with a `0..1000` coordinate grid via XiaoZhi Vision and clicks the exact right button every time!
+- **Exact Black Rounded Cursor & Active Control Warning:**
+  - Serves your exact solid-black rounded pointer cursor (`/zhilly.cur` + live SVG cursor + Float Face PiP HUD) and speaks a clear localized warning right after permission is granted: *"I am now controlling your computer. Please don't move the mouse or touch any keys while I'm working on the task."*
+- **5 Languages Supported (EN / AR / TR / FR / ES):**
+  - Dedicated standalone firmware binaries for **English**, **Arabic**, **Turkish**, **French**, and **Spanish** (plus all 5 in the Web Flasher UI).
 - **Includes All v1.1.6 & v1.1.1.4 Hardware Fixes:**
   - T-Embed boot/unplug freeze fix, Bruce SD card bootloop/GPIO 40/SPI flicker fix, connected Arabic/Turkish fonts, and clean Flipper menu switching.
 

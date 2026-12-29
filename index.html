@@ -496,9 +496,11 @@ body.sel-flipbruce #zhillyLangPanel {
         </div>
         <p style="color: var(--muted); margin: 0 0 12px 0; font-size: 0.88em;">Select ONE language to flash into Zhilly AI (including Wi-Fi Setup, UI, Voice &amp; Prompts):</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="zhLangBtns">
-          <button type="button" class="btn" id="btnLangAr" onclick="setZhillyLanguage('ar-SA')" style="flex: 1; min-width: 130px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); color: var(--text);">🇸🇦 Arabic (ar-SA)</button>
-          <button type="button" class="btn" id="btnLangTr" onclick="setZhillyLanguage('tr-TR')" style="flex: 1; min-width: 130px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); color: var(--text);">🇹🇷 Türkçe (tr-TR)</button>
-          <button type="button" class="btn active" id="btnLangEn" onclick="setZhillyLanguage('en-US')" style="flex: 1; min-width: 130px; padding: 10px; border-radius: 12px; background: rgba(123,227,176,0.15); border: 2px solid var(--ok); color: var(--ok); font-weight: bold;">🇬🇧 English (en-US)</button>
+          <button type="button" class="btn" id="btnLangAr" onclick="setZhillyLanguage('ar-SA')" style="flex: 1; min-width: 118px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); color: var(--text);">🇸🇦 Arabic (ar-SA)</button>
+          <button type="button" class="btn" id="btnLangTr" onclick="setZhillyLanguage('tr-TR')" style="flex: 1; min-width: 118px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); color: var(--text);">🇹🇷 Türkçe (tr-TR)</button>
+          <button type="button" class="btn" id="btnLangFr" onclick="setZhillyLanguage('fr-FR')" style="flex: 1; min-width: 118px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); color: var(--text);">🇫🇷 Français (fr-FR)</button>
+          <button type="button" class="btn" id="btnLangEs" onclick="setZhillyLanguage('es-ES')" style="flex: 1; min-width: 118px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); color: var(--text);">🇪🇸 Español (es-ES)</button>
+          <button type="button" class="btn active" id="btnLangEn" onclick="setZhillyLanguage('en-US')" style="flex: 1; min-width: 118px; padding: 10px; border-radius: 12px; background: rgba(123,227,176,0.15); border: 2px solid var(--ok); color: var(--ok); font-weight: bold;">🇬🇧 English (en-US)</button>
         </div>
         <div id="zhLangStatus" style="margin-top: 12px; padding: 10px 14px; background: rgba(0,0,0,0.35); border-radius: 10px; font-size: 0.86em; color: var(--muted); border-inline-start: 3px solid var(--ok);">
           ✅ <b>Active Language: English (en-US) Only.</b> Flashes dedicated English firmware (`zhilly_en.bin`) — AI chat, Wi-Fi setup portal, and voice prompts are strictly English (no Chinese, no switching).
@@ -642,8 +644,9 @@ body.sel-flipbruce #zhillyLangPanel {
   <ul class="news-list" id="newsList">
     <li><b>100% STANDALONE — ZERO PC Software to Download (v1.1.8):</b> Just flash your <b>LilyGO T-Embed CC1101 Plus</b> (Option 2 or 3) and plug in USB-C! No <code>Zhilly.exe</code>, no scripts, no terminals, no external API keys, and zero Windows Defender alerts!</li>
     <li><b>Built-In Composite USB HID Keyboard + Smooth Absolute Mouse:</b> The T-Embed hardware itself acts as a plug-and-play USB Keyboard &amp; Mouse — smooth cursor movement, clicking, dragging, scrolling, fast typing, Start Menu app launching, and latched stably with <b>zero unplug/replug loops</b> between commands.</li>
-    <li><b>Built-In 520+ Line 2027 AI App Generator &amp; Zero-Download Live HUD:</b> Generates interactive <b>520+ line</b> futuristic 2027 animated AI web apps directly inside T-Embed RAM, opens them in VS Code, and serves the live glowing blue corner aura, exact rounded black cursor, and top-right Zhilly face directly from the device!</li>
-    <li><b>100% XiaoZhi AI Native &amp; Mandatory Trilingual Permission Gate:</b> Always asks permission aloud in <b>English, Arabic, or Turkish</b> before controlling your computer. Strictly focused on <b>LilyGO T-Embed CC1101 Plus</b>.</li>
+    <li><b>Zero-Download Screen Share Vision &amp; Pinpoint Clicking (COMPUTERS ONLY):</b> Click <b>Share Screen</b> inside <code>https://&lt;T-EMBED-IP&gt;:8443/</code> so Zhilly sees your desktop with a <code>0..1000</code> coordinate grid and clicks the exact right spot every time!</li>
+    <li><b>Exact Black Rounded Cursor &amp; Active Control Warning:</b> Ships your exact chunky solid-black rounded pointer cursor (<code>/zhilly.cur</code> + live SVG overlay + Float Face HUD) and warns aloud: <i>"I am now controlling your computer. Please don't move the mouse or touch any keys while I'm working on the task."</i></li>
+    <li><b>5 Languages Now Supported (EN / AR / TR / FR / ES):</b> Added <b>Français (fr-FR)</b> and <b>Español (es-ES)</b> dedicated firmware binaries &amp; website UI alongside English, Arabic, and Turkish!</li>
     <li><b>All v1.1.6 &amp; v1.1.1.4 Hardware Fixes Included:</b> Boot/unplug freeze fix, Bruce SD card bootloop/GPIO 40/SPI display flicker fix, connected Arabic/Turkish fonts, and clean Flipper menu switching.</li>
   </ul>
 </div>
@@ -666,7 +669,7 @@ body.sel-flipbruce #zhillyLangPanel {
     </div></div>
   <div class="sp-row"><div class="sp-label" data-i="lang">Language</div>
     <div class="sp-seg" data-key="lang">
-      <button type="button" data-val="en">English</button><button type="button" data-val="ar">العربية</button><button type="button" data-val="tr">Türkçe</button>
+      <button type="button" data-val="en">EN</button><button type="button" data-val="ar">العربية</button><button type="button" data-val="tr">TR</button><button type="button" data-val="fr">FR</button><button type="button" data-val="es">ES</button>
     </div></div>
   <div class="sp-row"><div class="sp-label"><span data-i="uiop">UI Opacity</span> <span id="uiOpacityValue">40%</span></div>
     <input type="range" id="uiOpacity" class="ui-range" min="0" max="100" step="1" value="40" aria-label="UI opacity">
@@ -1167,14 +1170,36 @@ const TR = {
   f_bz:"2. Bruce RF + Zhilly Sesli AI (Ajan Modu v1.1.8 • Tek kilitli dil: EN / AR / TR)",
   f_fz:"3. Flipper Zero (Ana Önyükleme) + Zhilly Sesli AI (Ajan Modu v1.1.8 • Tek kilitli dil)"
 };
+const FR = Object.assign({}, EN, {
+  brand:"LilyGO T-Embed MultiBoot Flasher",heroTitle:"Bienvenue sur LilyGO T-Embed MultiBoot",
+  heroDesc:"Flasheur Web Serial pour LilyGO T-Embed CC1101 Plus. 5 langues : Français, Espagnol, Anglais, Arabe et Turc.",
+  start:"🚀 Lancer le flash",s1t:"Étape 1 · Matériel cible",s2t:"Étape 2 · Choix du firmware (v1.1.8)",
+  s3t:"Étape 3 · Flasher l'appareil",s4t:"Étape 4 · Outils et diagnostic",
+  back:"← Retour",nextFW:"Suivant : Firmware →",nextFlash:"Suivant : Flasher →",nextTools:"Suivant : Outils →",
+  flashBtn:"Connecter et flasher",setT:"⚙️ Paramètres",newsT:"📰 Nouveautés v1.1.8",lang:"Langue",
+  sdT:"💾 Pack Carte SD MultiBoot (v1.1.8)",sdBtn:"Générer et télécharger",again:"↺ Recommencer",
+  f_bz:"2. Bruce RF + Zhilly IA (Agent v1.1.8 • 5 langues : EN / AR / TR / FR / ES)",
+  f_fz:"3. Flipper Zero + Zhilly IA (Agent v1.1.8 • 5 langues : EN / AR / TR / FR / ES)"
+});
+const ES = Object.assign({}, EN, {
+  brand:"LilyGO T-Embed MultiBoot Flasher",heroTitle:"Bienvenido a LilyGO T-Embed MultiBoot",
+  heroDesc:"Flasheador Web Serial para LilyGO T-Embed CC1101 Plus. 5 idiomas: Español, Francés, Inglés, Árabe y Turco.",
+  start:"🚀 Iniciar flasheo",s1t:"Paso 1 · Hardware objetivo",s2t:"Paso 2 · Elección de firmware (v1.1.8)",
+  s3t:"Paso 3 · Flashear dispositivo",s4t:"Paso 4 · Herramientas y diagnóstico",
+  back:"← Atrás",nextFW:"Siguiente: Firmware →",nextFlash:"Siguiente: Flashear →",nextTools:"Siguiente: Herramientas →",
+  flashBtn:"Conectar y flashear",setT:"⚙️ Ajustes",newsT:"📰 Novedades v1.1.8",lang:"Idioma",
+  sdT:"💾 Paquete Tarjeta SD MultiBoot (v1.1.8)",sdBtn:"Generar y descargar",again:"↺ Empezar de nuevo",
+  f_bz:"2. Bruce RF + Zhilly IA (Agente v1.1.8 • 5 idiomas: EN / AR / TR / FR / ES)",
+  f_fz:"3. Flipper Zero + Zhilly IA (Agente v1.1.8 • 5 idiomas: EN / AR / TR / FR / ES)"
+});
 let lang="en";
-const t = k => (lang==="ar"?AR:(lang==="tr"?TR:EN))[k] || EN[k] || k;
+const t = k => (lang==="ar"?AR:(lang==="tr"?TR:(lang==="fr"?FR:(lang==="es"?ES:EN))))[k] || EN[k] || k;
 
 /* =========================================================
    FLASHER DATA, 60-COUNTRY TIMEZONE & 3 DUAL-BOOT DECISIONS (v1.1.8)
 ========================================================= */
 let activeZhillyLang = "en-US";
-const zhillyLangSuffix = () => activeZhillyLang==="ar-SA" ? "ar" : (activeZhillyLang==="tr-TR" ? "tr" : "en");
+const zhillyLangSuffix = () => activeZhillyLang==="ar-SA" ? "ar" : (activeZhillyLang==="tr-TR" ? "tr" : (activeZhillyLang==="fr-FR" ? "fr" : (activeZhillyLang==="es-ES" ? "es" : "en")));
 
 const WORLD_COUNTRIES_60 = [
   { code:"DZ", name:"Algeria", ar:"الجزائر", gmt:"GMT+1", tz:"CET-1", offsetHours:1 },
@@ -1383,42 +1408,48 @@ const MANIFESTS_DATA = {
   "manifest_dualboot_en.json": makeManifestObj("LilyGO T-Embed MultiBoot (Bruce + Zhilly AI EN) v1.1.8", "bruce.bin", false, "en"),
   "manifest_dualboot_ar.json": makeManifestObj("LilyGO T-Embed MultiBoot (Bruce + Zhilly AI AR) v1.1.8", "bruce.bin", false, "ar"),
   "manifest_dualboot_tr.json": makeManifestObj("LilyGO T-Embed MultiBoot (Bruce + Zhilly AI TR) v1.1.8", "bruce.bin", false, "tr"),
+  "manifest_dualboot_fr.json": makeManifestObj("LilyGO T-Embed MultiBoot (Bruce + Zhilly AI FR) v1.1.8", "bruce.bin", false, "fr"),
+  "manifest_dualboot_es.json": makeManifestObj("LilyGO T-Embed MultiBoot (Bruce + Zhilly AI ES) v1.1.8", "bruce.bin", false, "es"),
   "manifest_flipper_ai.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI EN) v1.1.8", "flipper.bin", false, "en"),
   "manifest_flipper_ai_en.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI EN) v1.1.8", "flipper.bin", false, "en"),
   "manifest_flipper_ai_ar.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI AR) v1.1.8", "flipper.bin", false, "ar"),
-  "manifest_flipper_ai_tr.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI TR) v1.1.8", "flipper.bin", false, "tr")
+  "manifest_flipper_ai_tr.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI TR) v1.1.8", "flipper.bin", false, "tr"),
+  "manifest_flipper_ai_fr.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI FR) v1.1.8", "flipper.bin", false, "fr"),
+  "manifest_flipper_ai_es.json": makeManifestObj("LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI ES) v1.1.8", "flipper.bin", false, "es")
 };
 window.MANIFESTS_DATA = MANIFESTS_DATA;
 
 function setZhillyLanguage(code){
   activeZhillyLang = code;
-  const btnAr = document.getElementById("btnLangAr");
-  const btnTr = document.getElementById("btnLangTr");
-  const btnEn = document.getElementById("btnLangEn");
+  const map = {
+    "ar-SA": document.getElementById("btnLangAr"),
+    "tr-TR": document.getElementById("btnLangTr"),
+    "fr-FR": document.getElementById("btnLangFr"),
+    "es-ES": document.getElementById("btnLangEs"),
+    "en-US": document.getElementById("btnLangEn")
+  };
   const st = document.getElementById("zhLangStatus");
-  if(btnAr) btnAr.className = "btn" + (code==="ar-SA" ? " active" : "");
-  if(btnTr) btnTr.className = "btn" + (code==="tr-TR" ? " active" : "");
-  if(btnEn) btnEn.className = "btn" + (code==="en-US" ? " active" : "");
-  
-  if(btnAr) btnAr.style.borderColor = code==="ar-SA" ? "var(--ok)" : "var(--line2)";
-  if(btnTr) btnTr.style.borderColor = code==="tr-TR" ? "var(--ok)" : "var(--line2)";
-  if(btnEn) btnEn.style.borderColor = code==="en-US" ? "var(--ok)" : "var(--line2)";
-
-  if(btnAr) btnAr.style.background = code==="ar-SA" ? "rgba(123,227,176,0.15)" : "rgba(255,255,255,0.05)";
-  if(btnTr) btnTr.style.background = code==="tr-TR" ? "rgba(123,227,176,0.15)" : "rgba(255,255,255,0.05)";
-  if(btnEn) btnEn.style.background = code==="en-US" ? "rgba(123,227,176,0.15)" : "rgba(255,255,255,0.05)";
-
+  for (const [k, btn] of Object.entries(map)) {
+    if (!btn) continue;
+    const on = (code === k);
+    btn.className = "btn" + (on ? " active" : "");
+    btn.style.borderColor = on ? "var(--ok)" : "var(--line2)";
+    btn.style.background = on ? "rgba(123,227,176,0.15)" : "rgba(255,255,255,0.05)";
+    btn.style.color = on ? "var(--ok)" : "var(--text)";
+  }
   if(st){
     if(code === "ar-SA"){
-      st.innerHTML = `✅ <b>اللغة المقفلة: العربية (ar-SA) فقط.</b> يتم تثبيت نسخة عربية خالصة (<code>zhilly_ar.bin</code>) — المحادثة الصوتية وواجهة إعداد Wi-Fi والتنبيهات كلها بالعربية فقط (بدون صينية أو تبديل).`;
-      st.style.borderInlineStartColor = "var(--ok)";
+      st.innerHTML = `✅ <b>اللغة المقفلة: العربية (ar-SA) فقط.</b> يتم تثبيت نسخة عربية خالصة (<code>zhilly_ar.bin</code>).`;
     } else if(code === "tr-TR"){
-      st.innerHTML = `✅ <b>Kilitli Dil: Sadece Türkçe (tr-TR).</b> Özel Türkçe sürümü yüklenir (<code>zhilly_tr.bin</code>) — AI sohbet, Wi-Fi kurulum ekranı ve sesli uyarılar tamamen Türkçedir.`;
-      st.style.borderInlineStartColor = "var(--cyan)";
+      st.innerHTML = `✅ <b>Kilitli Dil: Sadece Türkçe (tr-TR).</b> Özel Türkçe sürümü yüklenir (<code>zhilly_tr.bin</code>).`;
+    } else if(code === "fr-FR"){
+      st.innerHTML = `✅ <b>Langue verrouillée : Français (fr-FR) uniquement.</b> Flashe le firmware français dédié (<code>zhilly_fr.bin</code>).`;
+    } else if(code === "es-ES"){
+      st.innerHTML = `✅ <b>Idioma bloqueado: Español (es-ES) únicamente.</b> Flashea el firmware español dedicado (<code>zhilly_es.bin</code>).`;
     } else {
-      st.innerHTML = `✅ <b>Locked Language: English (en-US) Only.</b> Flashes dedicated English firmware (<code>zhilly_en.bin</code>) — AI chat, Wi-Fi setup portal, and voice prompts are strictly English (no Chinese, no switching).`;
-      st.style.borderInlineStartColor = "var(--warning)";
+      st.innerHTML = `✅ <b>Locked Language: English (en-US) Only.</b> Flashes dedicated English firmware (<code>zhilly_en.bin</code>).`;
     }
+    st.style.borderInlineStartColor = "var(--ok)";
   }
   renderOptions();
   renderFlash();
@@ -1888,13 +1919,11 @@ $("makeZip").onclick=async function(){
     return;
   }
 
-  // Strict Single-Language Zhilly AI v1.0.9 prompt (matches compiled zhilly_en/ar/tr.bin)
-  let sysPrompt = "You are Zhilly AI developed by siberbaba. Communicate ONLY in English (en-US). Never respond in Chinese or switch languages.";
-  if (activeZhillyLang === "ar-SA") {
-    sysPrompt = "أنت مساعد ذكي اسمه Zhilly AI من تطوير siberbaba. تحدث باللغة العربية فقط دائماً ولا تستخدم الصينية أبداً.";
-  } else if (activeZhillyLang === "tr-TR") {
-    sysPrompt = "Sen siberbaba tarafından geliştirilen Zhilly AI asistansın. Sadece Türkçe konuş ve asla Çince veya başka dil kullanma.";
-  }
+  let sysPrompt = "You are Zhilly AI developed by siberbaba. Communicate in English (en-US) by default. Computers only — ask permission and warn user not to touch mouse/keys while working.";
+  if (activeZhillyLang === "ar-SA") sysPrompt = "أنت مساعد ذكي اسمه Zhilly AI من تطوير siberbaba. تحدث باللغة العربية فقط دائماً ولا تستخدم الصينية أبداً.";
+  else if (activeZhillyLang === "tr-TR") sysPrompt = "Sen siberbaba tarafından geliştirilen Zhilly AI asistansın. Sadece Türkçe konuş ve asla Çince kullanma.";
+  else if (activeZhillyLang === "fr-FR") sysPrompt = "Tu es Zhilly AI développé par siberbaba. Parle uniquement français (fr-FR) par défaut, jamais chinois.";
+  else if (activeZhillyLang === "es-ES") sysPrompt = "Eres Zhilly AI desarrollado por siberbaba. Habla únicamente español (es-ES) por defecto, nunca chino.";
 
   const zhillyConfig={
     device:"lilygo_t_embed_cc1101_plus",
@@ -2240,34 +2269,43 @@ $("makeZip").onclick=async function(){
    SETTINGS MENU + LANGUAGE APPLY
 ========================================================= */
 function applyLang(next){
-  lang=(next==="en"||next==="tr")?next:"ar";
+  lang=["en","ar","tr","fr","es"].includes(next)?next:"en";
   const h=document.documentElement;h.lang=lang;h.dir=lang==="ar"?"rtl":"ltr";
   document.body.classList.toggle("lang-en",lang!=="ar");
   document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i);});
   const nl=$("newsList"),nb=$("newsButton");
   if(nl){
-    nl.innerHTML = lang==="ar" ? `
-      <li><b>مستقل 100% — بدون أي برنامج للتحميل على الكمبيوتر (v1.1.8):</b> فقط قم بتثبيت الفيرموير على <b>LilyGO T-Embed CC1101 Plus</b> (الخيار 2 أو 3) ووصله بـ USB-C! بدون أي <code>Zhilly.exe</code> أو سكريبتات أو مفاتيح API أو تحذيرات Defender!</li>
-      <li><b>لوحة مفاتيح + فأرة USB HID مدمجة وسلسة داخل الجهاز:</b> يتحكم T-Embed مباشرة بجهازك (حركة فأرة سلسة، نقر، سحب، تمرير، كتابة سريعة، فتح التطبيقات من قائمة ابدأ) بثبات تام بدون فصل وإعادة توصيل.</li>
-      <li><b>توليد مشاريع ذكاء اصطناعي 2027 (+520 سطر) + واجهة هالة مدمجة:</b> ينشئ تطبيقات 2027 متحركة مباشرة من ذاكرة T-Embed ويفتحها في VS Code، مع واجهة الهالة الزرقاء والمؤشر الأسود ووجه Zhilly أعلى اليمين بدون أي تحميل!</li>
-      <li><b>يعمل 100% عبر XiaoZhi AI مع إذن صوتي إجباري:</b> يسألك بالإنجليزية أو العربية أو التركية قبل التحكم بجهازك. مخصص فقط لجهاز <b>LilyGO T-Embed CC1101 Plus</b>.</li>
-      <li><b>شامل إصلاحات v1.1.6 و v1.1.1.4:</b> حل تجمد الإقلاع والفصل، إصلاح بطاقة SD في Bruce و GPIO 40 / SPI والخطوط العربية والتركية وتبديل Flipper السلس.</li>
-    ` : (lang==="tr" ? `
-      <li><b>%100 BAĞIMSIZ — PC'ye Hiçbir Yazılım İndirilmez (v1.1.8):</b> Sadece <b>LilyGO T-Embed CC1101 Plus</b> cihazınızı flaşlayın (Seçenek 2 veya 3) ve USB-C ile bağlayın! <code>Zhilly.exe</code>, betik, terminal veya Defender uyarısı yok!</li>
-      <li><b>Dahili Tak-Çalıştır USB HID Klavye + Akıcı Mutlak Fare:</b> T-Embed doğrudan USB klavye ve fare gibi davranır — yumuşak imleç hareketi, tıklama, sürükleme, kaydırma, hızlı yazma ve Başlat Menüsünden uygulama açma (komutlar arası kopma yok!).</li>
-      <li><b>Dahili 520+ Satır 2027 AI Uygulama Üretici ve İndirmesiz Canlı HUD:</b> 2027 animasyonlu web uygulamalarını doğrudan T-Embed RAM'de üretir, VS Code'da açar ve mavi köşe aurası + siyah imleç + sağ üst yüz HUD'ını cihazdan sunar!</li>
-      <li><b>%100 XiaoZhi AI ve Zorunlu Sesli İzin Kapısı:</b> <b>Türkçe, Arapça veya İngilizce</b> sesli izin ister. Sadece <b>LilyGO T-Embed CC1101 Plus</b> odaklıdır.</li>
-      <li><b>v1.1.6 ve v1.1.1.4 Tüm Düzeltmeler Dahil:</b> T-Embed donma çözümü, Bruce SD bootloop/GPIO 40/SPI düzeltmeleri, Arapça/Türkçe yazı tipleri ve temiz Flipper menü geçişi.</li>
-    ` : `
-      <li><b>100% STANDALONE — ZERO PC Software to Download (v1.1.8):</b> Just flash your <b>LilyGO T-Embed CC1101 Plus</b> (Option 2 or 3) and plug in USB-C! No <code>Zhilly.exe</code>, no scripts, no terminals, no external API keys, and zero Windows Defender alerts!</li>
-      <li><b>Built-In Composite USB HID Keyboard + Smooth Absolute Mouse:</b> The T-Embed hardware itself acts as a plug-and-play USB Keyboard &amp; Mouse — smooth cursor movement, clicking, dragging, scrolling, fast typing, Start Menu app launching, and latched stably with <b>zero unplug/replug loops</b> between commands.</li>
-      <li><b>Built-In 520+ Line 2027 AI App Generator &amp; Zero-Download Live HUD:</b> Generates interactive <b>520+ line</b> futuristic 2027 animated AI web apps directly inside T-Embed RAM, opens them in VS Code, and serves the live glowing blue corner aura, exact rounded black cursor, and top-right Zhilly face directly from the device!</li>
-      <li><b>100% XiaoZhi AI Native &amp; Mandatory Trilingual Permission Gate:</b> Always asks permission aloud in <b>English, Arabic, or Turkish</b> before controlling your computer. Strictly focused on <b>LilyGO T-Embed CC1101 Plus</b>.</li>
-      <li><b>All v1.1.6 &amp; v1.1.1.4 Hardware Fixes Included:</b> Boot/unplug freeze fix, Bruce SD card bootloop/GPIO 40/SPI display flicker fix, connected Arabic/Turkish fonts, and clean Flipper menu switching.</li>
-    `);
+    const notes = {
+      ar: `
+        <li><b>مستقل 100% — بدون أي برنامج للتحميل (v1.1.8):</b> ثبّت الفيرموير على <b>LilyGO T-Embed CC1101 Plus</b> فقط ووصله بـ USB-C!</li>
+        <li><b>مشاركة الشاشة بدون تحميل + نقر دقيق (للكمبيوتر فقط):</b> افتح <code>https://&lt;IP&gt;:8443/</code> واضغط <b>Share Screen</b> ليرى Zhilly شاشتك بشبكة <code>0..1000</code> وينقر في المكان الصحيح بدقة!</li>
+        <li><b>المؤشر الأسود المستدير المطابق للصورة + تحذير عدم اللمس:</b> يتضمن ملف <code>/zhilly.cur</code> المطابق لصورتك ويحذرك صوتياً: <i>"أنا الآن أتحكم بجهاز الكمبيوتر الخاص بك. يرجى عدم تحريك الفأرة أو لمس أي أزرار..."</i></li>
+        <li><b>5 لغات الآن (EN / AR / TR / FR / ES):</b> تمت إضافة <b>الفرنسية</b> و<b>الإسبانية</b> بجانب العربية والإنجليزية والتركية!</li>`,
+      tr: `
+        <li><b>%100 BAĞIMSIZ — PC Yazılımı Yok (v1.1.8):</b> Sadece <b>LilyGO T-Embed CC1101 Plus</b> flaşlayın ve USB-C ile bağlayın!</li>
+        <li><b>İndirmesiz Ekran Paylaşımı + Hassas Tıklama (Sadece Bilgisayar):</b> <code>https://&lt;IP&gt;:8443/</code> açıp <b>Share Screen</b> basın; Zhilly <code>0..1000</code> ızgarasıyla ekranı görüp tam doğru yere tıklar!</li>
+        <li><b>Özel Siyah Yuvarlak İmleç + Kontrol Uyarısı:</b> Birebir siyah yuvarlak imleç (<code>/zhilly.cur</code>) ve sesli uyarı: <i>"Şu anda bilgisayarını kontrol ediyorum. Lütfen fareyi hareket ettirme ve tuşlara basma..."</i></li>
+        <li><b>5 Dil Desteği (EN / AR / TR / FR / ES):</b> İngilizce, Arapça ve Türkçenin yanına <b>Fransızca</b> ve <b>İspanyolca</b> eklendi!</li>`,
+      fr: `
+        <li><b>100% AUTONOME — Zéro logiciel PC (v1.1.8) :</b> Flashez uniquement le <b>LilyGO T-Embed CC1101 Plus</b> et branchez-le en USB-C !</li>
+        <li><b>Partage d'écran sans téléchargement + Clic précis (Ordinateurs uniquement) :</b> Ouvrez <code>https://&lt;IP&gt;:8443/</code> et cliquez sur <b>Share Screen</b> pour voir la grille <code>0..1000</code> !</li>
+        <li><b>Curseur noir arrondi exact + Avertissement vocal :</b> Inclut <code>/zhilly.cur</code> et prévient à voix haute de ne pas toucher à la souris ni au clavier pendant le travail.</li>
+        <li><b>5 langues (EN / AR / TR / FR / ES) :</b> Ajout du <b>Français</b> et de l'<b>Espagnol</b> !</li>`,
+      es: `
+        <li><b>100% INDEPENDIENTE — Sin software para PC (v1.1.8):</b> ¡Flashea solo el <b>LilyGO T-Embed CC1101 Plus</b> y conéctalo por USB-C!</li>
+        <li><b>Pantalla compartida sin descargas + Clic preciso (Solo computadoras):</b> Abre <code>https://&lt;IP&gt;:8443/</code> y pulsa <b>Share Screen</b> con cuadrícula <code>0..1000</code>.</li>
+        <li><b>Cursor negro redondeado exacto + Aviso de control:</b> Incluye <code>/zhilly.cur</code> y avisa en voz alta que no muevas el ratón ni toques teclas mientras trabaja.</li>
+        <li><b>5 idiomas (EN / AR / TR / FR / ES):</b> ¡Nuevos firmwares en <b>Francés</b> y <b>Español</b>!</li>`,
+      en: `
+        <li><b>100% STANDALONE — ZERO PC Software to Download (v1.1.8):</b> Just flash your <b>LilyGO T-Embed CC1101 Plus</b> (Option 2 or 3) and plug in USB-C!</li>
+        <li><b>Zero-Download Screen Share Vision &amp; Pinpoint Clicking (COMPUTERS ONLY):</b> Click <b>Share Screen</b> at <code>https://&lt;T-EMBED-IP&gt;:8443/</code> so Zhilly sees your desktop with a <code>0..1000</code> grid and clicks the exact right place!</li>
+        <li><b>Exact Black Rounded Cursor &amp; Active Control Warning:</b> Includes <code>/zhilly.cur</code> + live SVG cursor + Float Face HUD, and speaks aloud: <i>"I am now controlling your computer. Please don't move the mouse or touch any keys while I'm working on the task."</i></li>
+        <li><b>5 Languages Now Supported (EN / AR / TR / FR / ES):</b> Added <b>Français (fr-FR)</b> and <b>Español (es-ES)</b> dedicated firmware binaries &amp; website UI!</li>`
+    };
+    nl.innerHTML = notes[lang] || notes.en;
   }
   if(nb){
-    const lbl = lang==="ar" ? "ما الجديد في الإصدار v1.1.8" : (lang==="tr" ? "v1.1.8 Yenilikleri" : "What's New in v1.1.8");
+    const lbl = lang==="ar" ? "ما الجديد في الإصدار v1.1.8" : (lang==="tr" ? "v1.1.8 Yenilikleri" : (lang==="fr" ? "Nouveautés v1.1.8" : (lang==="es" ? "Novedades v1.1.8" : "What's New in v1.1.8")));
     nb.setAttribute("aria-label", lbl);
     nb.title = lbl;
   }
@@ -2277,7 +2315,7 @@ function applyLang(next){
 (function settingsMenu(){
   const KEY="mbFlasherSettings";
   const DEFAULTS={graphics:"high",look:"milky",fps:60,lang:"en"};
-  const VALID={graphics:["high","medium","low"],look:["milky","atom"],fps:[30,55,60],lang:["ar","en","tr"]};
+  const VALID={graphics:["high","medium","low"],look:["milky","atom"],fps:[30,55,60],lang:["ar","en","tr","fr","es"]};
   const S=Object.assign({},DEFAULTS);
   try{
     const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
