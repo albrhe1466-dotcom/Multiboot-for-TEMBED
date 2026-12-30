@@ -1,6 +1,7 @@
 # ==============================================================================
-# BUILD ALL 5 ZHILLY AI v1.1.9 LANGUAGE BINARIES (EN / AR / TR / FR / ES)
-# Pure Native Zero-Web Architecture (Direct USB-Serial @@ZHA/@@ZHP, 0 open ports)
+# BUILD ALL 5 ZHILLY AI v1.2.0 LANGUAGE BINARIES (EN / AR / TR / FR / ES)
+# 100% Standalone T-Embed Hardware USB HID Agent (ZERO PC software downloads!)
+# Single Replaced System Cursor (ChatGPT Skydive / Codex style) + Blue Edge Aura
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 
@@ -63,7 +64,7 @@ $summary = @()
 
 foreach ($t in $targets) {
     Write-Host "`n==================================================================" -ForegroundColor Cyan
-    Write-Host " Building Zhilly AI v1.1.9 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
+    Write-Host " Building Zhilly AI v1.2.0 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
     Write-Host "==================================================================" -ForegroundColor Cyan
 
     $txt = [System.IO.File]::ReadAllText($sdkconfigPath)
@@ -102,6 +103,6 @@ Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $outBinDir "zhilly.b
 Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $sdFwDir "zhilly.bin") -Force
 
 Write-Host "`n==================================================================" -ForegroundColor Green
-Write-Host " ALL 5 ZHILLY AI v1.1.9 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
+Write-Host " ALL 5 ZHILLY AI v1.2.0 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
 $summary | ForEach-Object { Write-Host "  - $_" -ForegroundColor Green }
 Write-Host "==================================================================" -ForegroundColor Green

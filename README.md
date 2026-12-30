@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.9)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.2.0)
 
-[![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
+[![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://multiboot-for-tembed.vercel.app/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
-[![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.1.9-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://multiboot-for-tembed.vercel.app/)
+[![Version](https://img.shields.io/badge/Version-v1.2.0-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -11,7 +11,7 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ## 🌐 Instant Web Flasher
 👉 **Flash your device now directly in your browser:**  
-**https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/**  
+**https://multiboot-for-tembed.vercel.app/**  
 *(Open in Google Chrome or Microsoft Edge with USB-C connected)*
 
 💬 **Join our Discord Community:**  
@@ -27,19 +27,16 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.1.9 — Zero-Web Native Architecture & Stabilization
+## 🛠️ Highlights in v1.2.0 — 100% Standalone T-Embed Hardware Agent (ZERO Downloads, 1 Single Cursor!)
 
-- **All Web, Browser & Localhost Server Layers Removed:**
-  - Removed `server.py` (`http.server` / `webbrowser`), `esp_http_server`, `esp_https_server`, `kBuiltInHudHtml`, `zhilly_tls_cert.h`, and `zhilly_cursor.h`.
-  - Pure native execution over direct **USB-Serial (`@@ZHA`/`@@ZHP`)** with `native-host/ZhillyNative.exe` (75 KB, **0 TCP/UDP ports opened, 0 WebView/browser processes, 0 PowerShell**).
-- **Overlay & Virtual Cursor Lifecycle (Hidden by Default):**
-  - Strictly hidden in `IDLE`, `ARMED`, `DONE`, and `ABORTED`. Shown **only** while `ACTING` or `RECOVERING`, with guaranteed teardown in `finally`, `SetConsoleCtrlHandler`, `ProcessExit`, `UnhandledException`, and global `Ctrl+Alt+Q`.
-- **Exact Coordinate Mapping & Post-Click Verification:**
-  - Per-Monitor DPI Awareness V2, multi-monitor virtual desktop metrics, window frame/titlebar/client-area offsets, verified UIA bounding-box center `(x + w/2, y + h/2)`, `[CLICK_VERIFY]` logging, and `[POST_CLICK]` UI response verification.
-- **Continuous Error Watcher & Auto-Recovery:**
-  - Detects modal error/alert/crash dialogs and inline error banners (ignoring code editors), transitions `ACTING -> RECOVERING`, clicks verified button center, confirms clearance, and halts cleanly after `3` retries (`ABORTED`).
-- **Persistent State Machine (`IDLE -> ARMED -> ACTING -> RECOVERING -> DONE | ABORTED`):**
-  - Continuous multi-step workflow execution (`self.pc.workflow`) across all 5 languages (**EN / AR / TR / FR / ES**).
+- **ZERO PC Software to Download (Deleted `ZhillyNative.exe` Completely):**
+  - Just flash your **LilyGO T-Embed CC1101 Plus** (Option 2: Bruce + Zhilly AI or Option 3: Flipper Zero + Zhilly AI) and plug in USB-C! No `.exe` download, no `native-host/`, no HTTP/HTTPS servers, no local ports, and no web wrappers.
+- **1 Single Cursor (Replaces Windows' Own Cursor — ChatGPT Skydive / Codex Style):**
+  - Never shows 2 cursors! Replaces Windows' real system cursor in-place (`SetSystemCursor` chunky black rounded pointer with crisp white outline & `(3, 2)` click-tip hotspot) plus the glowing blue screen-edge aura, and automatically restores Windows' original cursor on `self.pc.stop` or `Ctrl+Alt+Q`.
+- **GUI-First Hardware Control, Terminal Only When Required:**
+  - T-Embed enumerates natively as a composite **USB HID Keyboard + Absolute Mouse (`0..1000` -> `0..32767`)** once permission is granted (never at boot — zero freeze/unplug loops). Opens apps via Start Menu (`Win` key) and clicks/types directly; uses `cmd.exe` terminal ONLY when genuinely needed (`self.pc.terminal` / VS Code scaffolding).
+- **Persistent State Machine & Mandatory Permission Gate (`5` Languages):**
+  - `IDLE -> ARMED -> ACTING -> RECOVERING (max 3 retries) -> DONE | ABORTED`, with localized permission and active-control warnings across **English (`en-US`)**, **Arabic (`ar-SA`)**, **Turkish (`tr-TR`)**, **French (`fr-FR`)**, and **Spanish (`es-ES`)**.
 
 ## 🛠️ Highlights from v1.1.1.4
 
