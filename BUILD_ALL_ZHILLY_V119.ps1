@@ -1,6 +1,6 @@
 # ==============================================================================
-# BUILD ALL 5 ZHILLY AI v1.1.8 LANGUAGE BINARIES (EN / AR / TR / FR / ES)
-# 100% Standalone Hardware USB HID Keyboard+Mouse + Screen Share Vision
+# BUILD ALL 5 ZHILLY AI v1.1.9 LANGUAGE BINARIES (EN / AR / TR / FR / ES)
+# Pure Native Zero-Web Architecture (Direct USB-Serial @@ZHA/@@ZHP, 0 open ports)
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 
@@ -63,17 +63,16 @@ $summary = @()
 
 foreach ($t in $targets) {
     Write-Host "`n==================================================================" -ForegroundColor Cyan
-    Write-Host " Building Zhilly AI v1.1.8 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
+    Write-Host " Building Zhilly AI v1.1.9 - $($t.label) -> $($t.out)" -ForegroundColor Cyan
     Write-Host "==================================================================" -ForegroundColor Cyan
 
     $txt = [System.IO.File]::ReadAllText($sdkconfigPath)
     foreach ($lf in $allLangFlags) {
         $txt = Set-SdkconfigFlag $txt $lf ($lf -eq $t.cfg)
     }
-    # Keep these constant across all 5 builds so ESP-IDF avoids full rebuilds!
     $txt = Set-SdkconfigFlag $txt "CONFIG_LV_USE_BIDI" $true
     $txt = Set-SdkconfigFlag $txt "CONFIG_LV_USE_ARABIC_PERSIAN_CHARS" $true
-    $txt = Set-SdkconfigFlag $txt "CONFIG_ESP_HTTPS_SERVER_ENABLE" $true
+    $txt = Set-SdkconfigFlag $txt "CONFIG_ESP_HTTPS_SERVER_ENABLE" $false
     [System.IO.File]::WriteAllText($sdkconfigPath, $txt)
 
     Push-Location $buildDir
@@ -103,6 +102,6 @@ Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $outBinDir "zhilly.b
 Copy-Item (Join-Path $outBinDir "zhilly_en.bin") (Join-Path $sdFwDir "zhilly.bin") -Force
 
 Write-Host "`n==================================================================" -ForegroundColor Green
-Write-Host " ALL 5 ZHILLY AI v1.1.8 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
+Write-Host " ALL 5 ZHILLY AI v1.1.9 BINARIES BUILT SUCCESSFULLY!" -ForegroundColor Green
 $summary | ForEach-Object { Write-Host "  - $_" -ForegroundColor Green }
 Write-Host "==================================================================" -ForegroundColor Green

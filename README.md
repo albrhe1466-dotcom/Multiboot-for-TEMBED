@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.8)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.1.9)
 
 [![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
 [![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.1.8-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Version](https://img.shields.io/badge/Version-v1.1.9-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -27,21 +27,19 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.1.8 — 100% Standalone T-Embed Hardware Agent (ZERO PC Software Required!)
+## 🛠️ Highlights in v1.1.9 — Zero-Web Native Architecture & Stabilization
 
-- **ZERO Downloads, ZERO Installation, ZERO PC Companion Apps:**
-  - Just flash your **LilyGO T-Embed CC1101 Plus** (Option 2: Bruce + Zhilly AI or Option 3: Flipper Zero + Zhilly AI) and plug it into USB-C! No `.exe`, no scripts, no `PowerShell`, no terminal windows, and no external API keys!
-- **Plug-and-Play Composite USB HID Keyboard + Smooth Absolute Mouse:**
-  - T-Embed itself enumerates natively as a standard USB Keyboard + Absolute Mouse (`0..32767` smooth cubic ease-out cursor glide, click, double-click, right-click, drag, scroll, fast typing, hotkeys, Start Menu app launching, and browser URL opening).
-  - Latched stably once permission is granted — **zero unplug/replug loops between commands** and **zero boot-time HID/BLE init**.
-- **Zero-Download Screen Share Vision & Pinpoint Clicking (Computers Only):**
-  - Open `https://<T-EMBED-IP>:8443/` and click **Share Screen** so Zhilly sees your computer screen with a `0..1000` coordinate grid via XiaoZhi Vision and clicks the exact right button every time!
-- **Exact Black Rounded Cursor & Active Control Warning:**
-  - Serves your exact solid-black rounded pointer cursor (`/zhilly.cur` + live SVG cursor + Float Face PiP HUD) and speaks a clear localized warning right after permission is granted: *"I am now controlling your computer. Please don't move the mouse or touch any keys while I'm working on the task."*
-- **5 Languages Supported (EN / AR / TR / FR / ES):**
-  - Dedicated standalone firmware binaries for **English**, **Arabic**, **Turkish**, **French**, and **Spanish** (plus all 5 in the Web Flasher UI).
-- **Includes All v1.1.6 & v1.1.1.4 Hardware Fixes:**
-  - T-Embed boot/unplug freeze fix, Bruce SD card bootloop/GPIO 40/SPI flicker fix, connected Arabic/Turkish fonts, and clean Flipper menu switching.
+- **All Web, Browser & Localhost Server Layers Removed:**
+  - Removed `server.py` (`http.server` / `webbrowser`), `esp_http_server`, `esp_https_server`, `kBuiltInHudHtml`, `zhilly_tls_cert.h`, and `zhilly_cursor.h`.
+  - Pure native execution over direct **USB-Serial (`@@ZHA`/`@@ZHP`)** with `native-host/ZhillyNative.exe` (75 KB, **0 TCP/UDP ports opened, 0 WebView/browser processes, 0 PowerShell**).
+- **Overlay & Virtual Cursor Lifecycle (Hidden by Default):**
+  - Strictly hidden in `IDLE`, `ARMED`, `DONE`, and `ABORTED`. Shown **only** while `ACTING` or `RECOVERING`, with guaranteed teardown in `finally`, `SetConsoleCtrlHandler`, `ProcessExit`, `UnhandledException`, and global `Ctrl+Alt+Q`.
+- **Exact Coordinate Mapping & Post-Click Verification:**
+  - Per-Monitor DPI Awareness V2, multi-monitor virtual desktop metrics, window frame/titlebar/client-area offsets, verified UIA bounding-box center `(x + w/2, y + h/2)`, `[CLICK_VERIFY]` logging, and `[POST_CLICK]` UI response verification.
+- **Continuous Error Watcher & Auto-Recovery:**
+  - Detects modal error/alert/crash dialogs and inline error banners (ignoring code editors), transitions `ACTING -> RECOVERING`, clicks verified button center, confirms clearance, and halts cleanly after `3` retries (`ABORTED`).
+- **Persistent State Machine (`IDLE -> ARMED -> ACTING -> RECOVERING -> DONE | ABORTED`):**
+  - Continuous multi-step workflow execution (`self.pc.workflow`) across all 5 languages (**EN / AR / TR / FR / ES**).
 
 ## 🛠️ Highlights from v1.1.1.4
 
