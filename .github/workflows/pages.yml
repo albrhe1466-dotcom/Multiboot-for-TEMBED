@@ -1,8 +1,6 @@
 name: Deploy MultiBoot Flasher to GitHub Pages
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -19,10 +17,14 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, zhilly-temp]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prefer GNU tools on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files\Git\usr\bin"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
