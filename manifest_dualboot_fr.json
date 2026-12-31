@@ -1,6 +1,6 @@
 {
-  "name": "LilyGO T-Embed MultiBoot (Bruce + Zhilly AI FR) v1.2.0",
-  "version": "1.2.0",
+  "name": "LilyGO T-Embed MultiBoot (Bruce + Zhilly AI FR) v1.2.1",
+  "version": "1.2.1",
   "new_install_prompt_erase": false,
   "builds": [
     {
