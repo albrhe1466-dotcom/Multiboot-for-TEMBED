@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.2.1)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.2.2)
 
 [![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
 [![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.2.1-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Version](https://img.shields.io/badge/Version-v1.2.2-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -27,18 +27,18 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.2.1 — Pure-Blue Animated Aura, Georgia Rectangle, Live Screen Share & Adaptive Speed
+## 🛠️ Highlights in v1.2.2 — Deadlock Fix, 60 FPS Variable-Speed Mouse & Live Screen Share
 
-- **Pure-Blue Animated Skydive Aura & Crisp `Georgia` Top Rectangle:**
-  - Replaced legacy magenta `TransparencyKey` with true per-pixel alpha **`UpdateLayeredWindow` (`Format32bppPArgb`)** — zero purple fringes, smooth opening fade-in + gentle breathing pure-blue edge glow, and a crisp top-center **rectangle** rendered in **`Georgia`** font.
-- **Zero-Download Live Screen Share (`self.pc.see_screen`):**
-  - Captures your primary screen with a labeled cyan **`0..1000` X/Y coordinate grid** and sends it directly to XiaoZhi Vision via the T-Embed (`0` PC listening ports, `0` downloads, `0` browser popups) so Zhilly clicks the exact button, chat, or text bar every time.
-- **Adaptive Variable Cursor Speed (`self.pc.set_speed`):**
-  - Supports **`slow`**, **`medium`**, **`fast`**, **`very_fast`**, and **`auto`** (Fitts's Law distance-adaptive scaling) with up to `55` smooth cubic ease-out steps, guaranteed exact landing coordinate + `30ms` settle pause before clicking, and smooth multi-tick scrolling.
-- **1 Single Replaced Cursor & ZERO PC Software Downloads:**
-  - Replaces Windows' real system cursor in-place (`SetSystemCursor`, chunky solid-black rounded pointer, exact `(3, 2)` hotspot) — never 2 cursors! Original cursor auto-restores on `self.pc.stop`, `Ctrl+Alt+Q`, or exit.
-- **5 Languages Supported (`EN / AR / TR / FR / ES`):**
-  - Dedicated standalone firmware binaries for **English**, **Arabic**, **Turkish**, **French**, and **Spanish** with localized permission prompts & active-control warnings.
+- **Fixed Mouse Freezing After Typing (`v1.2.2`):**
+  - Fixed the `net_mutex_` self-deadlock inside `CaptureAndExplainScreen()` (`self.pc.see_screen`) that froze Zhilly right after typing the Skydive client.
+  - Fixed `USBHIDKeyboard::releaseAll()` snapping the cursor back to stale coordinates on every key release.
+  - Added 60 FPS smooth Win32 cursor/click/drag/scroll commands (`MOV`, `CLK`, `DBL`, `DRG`, `SCR`) over the existing outbound TCP stream (`0` PC listening ports) with seamless hardware USB HID fallback.
+- **Unmistakable Variable Cursor Speed (`self.pc.set_speed`):**
+  - **`slow`** (`450–720ms`), **`medium`** (`220–360ms`), **`fast`** (`95–165ms`), **`very_fast`** (`35–65ms`), and **`auto`** (distance-adaptive Fitts's Law) — verified **0px** landing error.
+- **Zero-Download Live Screen Share (`4`-Edge Cyan `0..1000` Grid):**
+  - Labeled cyan coordinate grid on all 4 edges sent directly to XiaoZhi Vision so Zhilly sees every button, chat, and text bar before clicking.
+- **Pure-Blue Animated Aura, Crisp `Georgia` Top Rectangle & 1 Single Replaced Cursor (`EN / AR / TR / FR / ES`):**
+  - True per-pixel alpha `UpdateLayeredWindow` (zero purple fringe), `SetSystemCursor` solid-black rounded pointer (`(3, 2)` hotspot), auto-restores original cursor on Stop / `Ctrl+Alt+Q`, **0** downloadable `.exe` files.
 
 ## 🛠️ Highlights from v1.1.1.4
 

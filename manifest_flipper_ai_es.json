@@ -1,6 +1,6 @@
 {
-  "name": "LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI ES) v1.2.1",
-  "version": "1.2.1",
+  "name": "LilyGO T-Embed MultiBoot (Flipper Zero + Zhilly AI ES) v1.2.2",
+  "version": "1.2.2",
   "new_install_prompt_erase": false,
   "builds": [
     {
