@@ -1,6 +1,6 @@
 {
   "device": "lilygo_t_embed_cc1101_plus",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "founders": {
     "zhilly_ai": "siberbaba (sacriphanius)",
     "bruce_firmware": "BruceDevices (T-Embed CC1101 Plus)"

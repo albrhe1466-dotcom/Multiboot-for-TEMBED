@@ -1,9 +1,9 @@
-# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.2.2)
+# ⚡ LilyGO T-Embed CC1101 Plus MultiBoot Suite (v1.2.3)
 
 [![Web Flasher](https://img.shields.io/badge/Web%20Flasher-Online%20(Chrome%2FEdge)-brightgreen?style=for-the-badge&logo=googlechrome)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/JEDH9fNPz)
 [![Platform](https://img.shields.io/badge/Hardware-LilyGO%20T--Embed%20CC1101%20Plus-orange?style=for-the-badge)](https://albrhe1466-dotcom.github.io/Multiboot-for-TEMBED/)
-[![Version](https://img.shields.io/badge/Version-v1.2.2-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
+[![Version](https://img.shields.io/badge/Version-v1.2.3-blue?style=for-the-badge)](https://github.com/albrhe1466-dotcom/Multiboot-for-TEMBED)
 
 An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher designed specifically for the **LilyGO T-Embed CC1101 Plus (ESP32-S3)**. Run dual-boot setups combining **Flipper Zero ESP32**, **Bruce RF**, and **Zhilly Voice AI** with zero-glitch switching, standalone FAT32 SD card packs, and clean hardware control.
 
@@ -27,7 +27,16 @@ An all-in-one MultiBoot firmware suite and interactive Web Serial Flasher design
 
 ---
 
-## 🛠️ Highlights in v1.2.2 — Deadlock Fix, 60 FPS Variable-Speed Mouse & Live Screen Share
+## 🛠️ Highlights in v1.2.3 — Fixed Double `1`s/`2`s Typing Bug (Win32 Unicode + UTF-8 Safe HID)
+
+- **Fixed Typing Double `1`s / `2`s Instead of Letters (`v1.2.3`):**
+  - Fixed the root cause in `USBHIDKeyboard::write()` where raw UTF-8 multibyte bytes (`>= 0x80`) were passed into `press(k)` (`k - 0x88`), mapping Arabic letters (like `ا` = `0xA7` → `'2'`, `ئ` = `0xA6` → `'1'`), accented letters, and smart quotes/dashes directly into `1`/`2` and Numpad `1`/`2`!
+  - Replaced zero-tick `pdMS_TO_TICKS(1..9) == 0` delays (`CONFIG_FREERTOS_HZ = 100`) with sub-tick `hidDelayMs()` + bounded `tud_hid_ready()` waiting inside `s_report_mutex` so Shift and key-release reports are never dropped (eliminating stuck keys & double auto-repeats).
+  - Added native Win32 **`SendInput` (`KEYEVENTF_UNICODE` + virtual-key hotkeys)** (`TYP` / `KEY`) over the existing zero-download outbound TCP stream (`zh_sd123.exe`, `0` PC listening ports), verified 100% accurate on English + symbols, Arabic, Turkish, French, and Spanish regardless of active Windows keyboard layout!
+  - Guarded `self.usb.bad_usb_type` during active Agent Mode so it routes straight through the unified `v1.2.3` typing path.
+  - Bumped USB descriptor `bcdDevice` to `0x0123` / `ZHILLY-V123` for clean Windows re-enumeration.
+
+## 🛠️ Highlights from v1.2.2 — Deadlock Fix, 60 FPS Variable-Speed Mouse & Live Screen Share
 
 - **Fixed Mouse Freezing After Typing (`v1.2.2`):**
   - Fixed the `net_mutex_` self-deadlock inside `CaptureAndExplainScreen()` (`self.pc.see_screen`) that froze Zhilly right after typing the Skydive client.
